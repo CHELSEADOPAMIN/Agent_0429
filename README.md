@@ -110,7 +110,7 @@ Most replies are direct and brief, but some replies are a bit wordy and could be
 
 ## 5. Architecture & Design Notes
 
-1.Agent implementation
+**1.Agent implementation**
 
 This project uses single agent + segmented prompt. The implementation uses LiteLLM as a thin model access layer.
 
@@ -124,7 +124,7 @@ Validate output with a strict JSON schema + Pydantic
 Write to output/results.json
 Optionally compare against the benchmark using evaluate.py
 
-2.How rule-following and judgement are separated
+**2.How rule-following and judgement are separated**
 
 Category, priority, and route_to are driven primarily by deterministic rules from the SOP and Service Catalogue.
 
