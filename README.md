@@ -154,11 +154,31 @@ The system is a lightweight single-agent triage pipeline that uses sectioned pro
 2.Emergency always P1, after-hours HVAC issues are P2, How should the agent handle the cases like "after-hours no heater in winter"
 
 3.The Tone Guide examples make heavy use of em dashes, which feels very AI-generated.
+
 ---
 
 ## 7. What I'd Build Next
-1.Prompt optimization: fix the needs_human_review issue where the model both over-flags and under-flags.
+**1.Prompt optimization: fix the needs_human_review issue where the model both over-flags and under-flags.**
+The main reason is two problem in the "JUDGEMENT_AND_ESCALATION"section.
+First, 'when in doubt, flag' is too broad. 
+Second, hard rules and soft judgement calls are mixed together. For example,the '$500 refund threshold' is a hard rule, but it's buried in a long Financial Thresholds block which cause problem like MSG-003 and MSG-017.
 
-2.Fix quality issues in 3 draft replies
+The solution is first add more negative examples to reduce over-flagging and split the flag conditons in two sides in "JUDGEMENT_AND_ESCALATION" :
 
-3.Improve code robustness
+Hard rules: like refund > $500, non-English message, etc.
+Soft judgement: legal threats, from price 5000 ish, etc.
+
+**2.Fix quality issues in the draft replies**
+There are 2 kinds of draft hints in the evalution report, lack of SLA commitment and process commitment.
+
+The main reason is first the reply template for P1 EMERGENCY lacks SLA guidance，second QUOTE messages lack next-step process guidance，third，The prompt does not emphasize an assertive/direct tone.
+
+The solution is add priority-specific reply guidance to the TONE_AND_DRAFT_REPLY section.
+
+**3.Improve code robustness**
+1.Add retry logic. 
+
+The current behaviour abandons the entire message on a single failure, meaning one network hiccup can cause a customer message to be misclassified. Adding retry logic would significantly improve reliability.
+
+2.Add structured logging
+When one out of 20 messages fails, the current code provides no way to determine whether the cause is a prompt issue, an API issue, or a data issue. Structured logging is the foundation of production observability.
