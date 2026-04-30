@@ -134,11 +134,14 @@ Both are separated into clearly defined sections within a single system prompt.
 
 Prompt structure:
 
-ROLE_AND_FORMAT — defines the agent's role and output schema
-SOP_RULES — deterministic routing and classification rules
-SERVICE_CATALOGUE — service scope, pricing, and coverage
-JUDGEMENT_AND_ESCALATION — guidelines for ambiguous cases and human review triggers
-TONE_AND_DRAFT_REPLY — tone guide and reply drafting instructions
+| Section                  | Purpose                                                  |
+|--------------------------|----------------------------------------------------------|
+| ROLE_AND_FORMAT          | Defines the agent's role and output schema               |
+| SOP_RULES                | Deterministic routing and classification rules           |
+| SERVICE_CATALOGUE        | Service scope, pricing, and coverage                     |
+| JUDGEMENT_AND_ESCALATION | Guidelines for ambiguous cases and human review triggers |
+| TONE_AND_DRAFT_REPLY     | Tone guide and reply drafting instructions               |
+
 
 The same prompt handles all 20 messages no hardcoding or hacking for any specific MSG-xxx. 
 
