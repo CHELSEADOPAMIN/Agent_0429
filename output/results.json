@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generated_at": "2026-04-30T02:58:06.919555+00:00",
+    "generated_at": "2026-04-30T05:58:40.501103+00:00",
     "model": "openai/gpt-5.4-mini",
     "input_file": "05_Inbound_Messages.json",
     "count": 20
@@ -11,180 +11,180 @@
       "category": "BOOKING",
       "priority": "P3",
       "route_to": "Dispatch",
-      "draft_reply": "Hi Sarah,\nWe can book someone to take a look at the dripping cold tap in your upstairs ensuite. It sounds non urgent, so we’ll get this into the queue and come back to you with the next available booking for Mosman.\nThe Northwind team",
+      "draft_reply": "Hi Sarah,\nWe can book someone to take a look at the dripping cold tap in your upstairs ensuite. Mosman is within our service area, so send through a couple of times that suit you and we’ll line up a plumber. The Northwind team",
       "needs_human_review": false,
-      "reasoning": "This is a request to schedule a visit, so it falls under BOOKING rather than QUOTE because no cost is being asked for. It is not an emergency because there is no active leak or immediate property risk, and Mosman is within the service area."
+      "reasoning": "This is a request to schedule service for a tap issue that is not described as urgent or as a pricing request, so it fits BOOKING. It is a standard non-urgent plumbing booking within the Sydney service area, which makes it P3 and routes to Dispatch. No human review is needed because there is no ambiguity, complaint, or high-value scope."
     },
     {
       "id": "MSG-002",
       "category": "EMERGENCY",
       "priority": "P1",
       "route_to": "Dispatch",
-      "draft_reply": "Hi Tom, water is still getting through the kitchen ceiling, so this needs urgent plumbing help now. If you can do it safely, keep the water off at the main shutoff and stay clear of the affected area. We're sending this to our on call team now and someone will be in touch as soon as possible.\nThe Northwind team",
+      "draft_reply": "Hi Tom, water coming through the kitchen ceiling is an active leak and needs same day help. If you can, keep the water isolated and stay clear of the affected area, and we'll get this to the on call plumbing team now. The Northwind team",
       "needs_human_review": false,
-      "reasoning": "This is an active water leak with ongoing property damage risk, which meets the EMERGENCY definition and P1 priority. Plumbing emergencies have on call staff, so it routes to Dispatch for immediate action. The message is clear and in English, so no human review is needed."
+      "reasoning": "This is an active water leak with ongoing property risk, which makes it an EMERGENCY and therefore P1. It routes to Dispatch because emergency plumbing has on call staff and the message is within scope; no human review is needed because the situation is clear."
     },
     {
       "id": "MSG-003",
       "category": "OUT_OF_SCOPE",
       "priority": "P3",
       "route_to": "Customer Care",
-      "draft_reply": "Hi Mei, gutter cleaning isn’t something Northwind covers. If you want, I can also help check whether any related work on the roof or gutters falls into one of our services. The Northwind team",
+      "draft_reply": "Hi Mei Lin,\nWe don’t cover gutter cleaning. If you need help with roof access work, that’s outside Northwind’s scope too. If you’d like, send through the property details and we can help check whether there’s any related work we can take on.\nThe Northwind team",
       "needs_human_review": true,
-      "reasoning": "Gutter cleaning is explicitly not offered under the service catalogue, so this is OUT_OF_SCOPE. Because the address is in Lane Cove and the request is for a service we do not provide, I flagged human review for scope handling and referral follow-up if needed."
+      "reasoning": "Gutter cleaning is explicitly listed as not offered, so this is OUT_OF_SCOPE. The customer also asked for pricing and availability on a non-service, and the two-storey property plus service-area check adds some scope ambiguity, so I flagged it for human review."
     },
     {
       "id": "MSG-004",
       "category": "COMPLAINT",
       "priority": "P2",
       "route_to": "Customer Care, Accounts",
-      "draft_reply": "Hi Daniel, the invoice and surcharge need checking, and we’ll look at why the price came in above the phone quote. I’ve passed this to our customer care team and accounts so they can review invoice INV-44821 and come back to you with an explanation. We’ll be in touch within 4 business hours. The Northwind team",
+      "draft_reply": "Hi Daniel,\nThe invoice for the three power points needs a proper look, especially since you were quoted $570 and then billed $720 with the upper floor surcharge added later. I’ve passed this to our customer care and accounts team to check the quote and invoice details, and we’ll get back to you within 4 business hours.\nThe Northwind team",
       "needs_human_review": true,
-      "reasoning": "This is a complaint because the customer is unhappy with a completed job and is disputing the charge, with an implied billing issue. The amount is under the $500 complaint billing threshold, but the financial dispute is unclear and the customer is upset and mentions leaving a review, so human review is required and P2 is justified by reputational risk."
+      "reasoning": "This is a complaint because the customer is unhappy about a completed job and disputes the billing based on a quote mismatch, with a threat of a review adding reputational risk. It also involves an invoice and disputed amount, so Accounts should be cc’d alongside Customer Care; human review is needed because the facts of the charge dispute are unclear and the customer is escalating."
     },
     {
       "id": "MSG-005",
       "category": "QUOTE",
       "priority": "P3",
       "route_to": "Sales",
-      "draft_reply": "Hi Priya,\n\nWe can help with a home EV charger install in Chatswood. I’ve sent this to the sales team for a quote and they’ll also come back with lead times for a single phase setup.\n\nThe Northwind team",
+      "draft_reply": "Hi Priya,\n\nWe can help with a quote for a single phase EV charger installation. Chatswood is within our service area, and we’ll look at lead times once we’ve confirmed the install details and site access.\n\nThe Northwind team",
       "needs_human_review": false,
-      "reasoning": "This is a quote request for a future EV charger installation, with scheduling only as a secondary detail. EV charger installation is a listed service and the house is in Sydney metro, so it fits normal quoting flow. No human review is needed because the request is straightforward and not near the high value escalation threshold."
+      "reasoning": "This is a quote request for future EV charger installation, not a booking, complaint, or billing issue. EV charger installation starts from $1,400, but the customer asked for a quote rather than a fixed price, and the job is standard scope with no clear high value escalation beyond normal sales handling."
     },
     {
       "id": "MSG-006",
       "category": "EMERGENCY",
       "priority": "P1",
       "route_to": "Dispatch",
-      "draft_reply": "Hi Kevin,\nNo hot water in a gas system is urgent, and we'll treat this as a priority. We'll get this to our on call plumbing team now and be in touch as soon as we can with the next available step.\nThe Northwind team",
+      "draft_reply": "Hi Kevin,\n\nNo hot water in a gas system is urgent, and we’ll get this into our same day emergency plumbing queue. Someone from dispatch will be in touch as soon as possible to arrange the next available plumber.\n\nThe Northwind team",
       "needs_human_review": false,
-      "reasoning": "This is an active loss of hot water, which the SOP defines as a P1 EMERGENCY for plumbing. It is within the Sydney service area, and there is no billing, quote, or booking ambiguity. After hours only P1 emergencies are actioned live, so Dispatch is the correct route."
+      "reasoning": "This is an active loss of hot water, which the SOP defines as a P1 EMERGENCY when it involves the hot water system. It is plumbing, so emergency dispatch is available, and the Sydney suburb given is within the service area, so no special review is needed."
     },
     {
       "id": "MSG-007",
       "category": "OUT_OF_SCOPE",
       "priority": "P3",
       "route_to": "Customer Care",
-      "draft_reply": "Hi Rachel,\nNorthwind doesn't repair dishwashers. If you need help with another residential plumbing, electrical, or HVAC job in Neutral Bay, send through the details and we'll take a look.\nThe Northwind team",
+      "draft_reply": "Hi Rachel,\nNorthwind doesn't repair appliances like dishwashers. If you want, we can help with installation work or put you in touch with the right kind of trade for a new appliance. Neutral Bay is within our area, but this repair itself isn't something we cover.\nThe Northwind team",
       "needs_human_review": false,
-      "reasoning": "The request is for appliance repair, which Northwind does not offer. Although the customer is asking for a visit and mentions location, the service is outside the catalogue so it is OUT_OF_SCOPE and routed to Customer Care. No human review is needed because the message is clear and in English, and there is no safety or billing issue."
+      "reasoning": "This is an appliance repair request, which the service catalogue says Northwind does not offer, so it is OUT_OF_SCOPE. It is not a booking, quote, billing issue, or emergency because the problem is with a dishwasher repair rather than an active safety risk or a Northwind service."
     },
     {
       "id": "MSG-008",
       "category": "QUOTE",
       "priority": "P3",
       "route_to": "Sales",
-      "draft_reply": "Hi Alex,\n\nYes, we can look at the plumbing for that bathroom renovation in Cremorne. Please send through the architect's plans and we will come back with a written quote after reviewing the scope.\n\nThe Northwind team",
+      "draft_reply": "Hi Alex,\n\nYes, we can look at the plumbing scope for the bathroom renovation in Cremorne. Please send through the architect's plans and we'll review the rough in, toilet relocation, and floor waste work before we come back with a written quote.\n\nThe Northwind team",
       "needs_human_review": true,
-      "reasoning": "This is a quote request for bathroom renovation plumbing, which the catalogue says always requires a site visit and written quote. Bathroom renovation plumbing starts from $4,500, so it is near the human review threshold and the final cost could reasonably exceed $5,000. No emergency or complaint signals are present."
+      "reasoning": "This is primarily a quote request for planned plumbing work not yet agreed, so it is QUOTE rather than BOOKING. Bathroom renovation plumbing is a high value scope and our catalogue says it always requires a site visit and written quote, so I flagged it for human review; Cremorne also falls within the Sydney service area but the final scope should still be checked by Sales."
     },
     {
       "id": "MSG-009",
       "category": "BOOKING",
       "priority": "P2",
       "route_to": "Dispatch",
-      "draft_reply": "Hi Linda, your ducted heater not working and only blowing cold air is something we can book in for tomorrow. We’ll pass this to Dispatch and get you back with the next available booking first thing tomorrow morning. The Northwind team",
+      "draft_reply": "Hi Linda, we can get this into the queue for tomorrow. Ducted heating is handled next business day, so someone from dispatch will be in touch first thing to confirm the booking and talk through the options. The Northwind team",
       "needs_human_review": false,
-      "reasoning": "This is a request to schedule service for a ducted HVAC system, not a price question or complaint. It is after hours, and HVAC has no on-call same-day response, so it should be treated as a booking with P2 priority and routed to Dispatch for next-business-day allocation."
+      "reasoning": "This is a request to book service for a ducted heating problem, not a quote or complaint. Because it is after hours and HVAC has no on call same day response, it is not an emergency and should be handled as a next business day booking with P2 priority."
     },
     {
       "id": "MSG-010",
       "category": "QUOTE",
       "priority": "P3",
       "route_to": "Sales",
-      "draft_reply": "Hi Marcus,\nWe can look at split system servicing for a residential block like that, but I’d want Sales to check the scope and confirm whether we can take it on as one job. I can’t give a firm price from this message, and with 8 units it will need a proper review before anything is scheduled.\nThe Northwind team",
+      "draft_reply": "Hi Marcus,\nWe can look at split system servicing, but a 8 unit strata job needs a bit of checking before we can lock anything in. Because this is a multi unit residential property, Sales will review the scope and whether it sits within our service area, then come back with next steps for a quote.\nThe Northwind team",
       "needs_human_review": true,
-      "reasoning": "The customer is asking for pricing for future work, so this is a QUOTE. Because it is multiple quoted services for 8 units and the overall commercial value could reasonably be high, human review is required under the high value and multi-item quote rules. The message is in English, but the strata/multi-unit context makes scope and serviceability a judgement call, so Sales should review."
+      "reasoning": "This is primarily a quote request because the customer is asking about pricing for future work, not booking timing. It also needs human review because it is a strata/multi unit engagement with scope ambiguity and potential service area checking, which the SOP flags for review."
     },
     {
       "id": "MSG-011",
       "category": "OUT_OF_SCOPE",
       "priority": "P3",
       "route_to": "Customer Care",
-      "draft_reply": "Hi Jess,\n\nWe don’t offer solar panel installation or repair. If you’re after that work, SunPath Energy is the partner we refer people to. If you want help with another residential service we do cover, send it through and we’ll point you the right way.\n\nThe Northwind team",
+      "draft_reply": "Hi Jess,\nWe don’t offer solar panel installation or repair. You could try SunPath Energy instead. If you want, we can help with any plumbing, electrical, or HVAC work around the home.\nThe Northwind team",
       "needs_human_review": false,
-      "reasoning": "The customer is asking for solar panel installation, which is explicitly listed as not offered by Northwind, so this is OUT_OF_SCOPE. It is not an emergency and does not require human review because the message is clear, in English, and the service exclusion is explicit; routing goes to Customer Care for a polite decline and referral."
+      "reasoning": "This is a request for solar panel installation, which the service catalogue says Northwind does not offer and refers to SunPath Energy. It is not an actionable Northwind booking or quote, and there is no emergency or billing element."
     },
     {
       "id": "MSG-012",
       "category": "BOOKING",
       "priority": "P3",
       "route_to": "Dispatch",
-      "draft_reply": "Hi George,\n\nNo problem, we can move your hot water system replacement. I’ve sent this through to Dispatch and they’ll line up a new slot for the afternoon on the 18th or the 19th, depending on availability.\n\nThe Northwind team",
+      "draft_reply": "Hi George,\nWe can move the hot water service replacement booking. I’ve sent this through to Dispatch to reschedule for the afternoon on the 18th or for the 19th, and we’ll confirm the new time as soon as it’s set. The Northwind team",
       "needs_human_review": false,
-      "reasoning": "This is a reschedule of an existing booking, which the SOP classifies as BOOKING rather than a complaint. It is a standard non-urgent scheduling change, so P3 and Dispatch are appropriate."
+      "reasoning": "This is a reschedule of an existing booking, which SOP rules say is BOOKING rather than COMPLAINT. It’s a standard non-urgent scheduling change, so P3 and Dispatch are the right route."
     },
     {
       "id": "MSG-013",
       "category": "OUT_OF_SCOPE",
       "priority": "P3",
       "route_to": "Customer Care",
-      "draft_reply": "We can’t make sense of this message. Please resend what you need in plain English and include your suburb, so we can work out the right next step.\nThe Northwind team",
+      "draft_reply": "The message we received looks like test text rather than a service request. Please send through what you need help with and, if it’s for a property in Sydney, the address so we can look into it. The Northwind team",
       "needs_human_review": true,
-      "reasoning": "The body is garbled/test input and not actionable, so it fits OUT_OF_SCOPE. Per SOP, unintelligible or spam-like messages must be flagged for human review, and the reply should not pretend to understand the request."
+      "reasoning": "The body is garbled and appears to be spam or test input, so it is not actionable. Per SOP, unintelligible or test messages are OUT_OF_SCOPE and should be flagged for human review."
     },
     {
       "id": "MSG-014",
       "category": "EMERGENCY",
       "priority": "P1",
       "route_to": "Dispatch",
-      "draft_reply": "Hi Hannah, a warm power point with a burning smell is urgent. Keep that circuit switched off and don’t use the outlet again, and we’ll get this to our on call electrician for same day response. Lindfield is within our service area, so dispatch will be in touch shortly to organise the next step.\nThe Northwind team",
+      "draft_reply": "Hi Hannah, a burning smell and a warm power point can be dangerous, so keep that circuit off and do not use that outlet. We can get this to an electrician urgently and will start the callout now. The Northwind team",
       "needs_human_review": false,
-      "reasoning": "This is an active electrical safety risk because the customer reports a burning smell and a warm power point, which the SOP treats as a P1 emergency. Electrical emergencies are routed to Dispatch, and the address is in Lindfield which is within the Sydney service area, so no human review is needed."
+      "reasoning": "This is an active electrical safety risk because the customer reports a burning smell and a warm power point, which the SOP classifies as an EMERGENCY and P1. Electrical emergencies are routed to Dispatch, and Lindfield is within the Sydney metro service area so no scope flag is needed."
     },
     {
       "id": "MSG-015",
       "category": "BILLING",
       "priority": "P3",
       "route_to": "Accounts",
-      "draft_reply": "Hi Ben,\n\nI’m looking into INV-44903 and the bank transfer reference NW44903. We’ll check whether the payment has landed and update the portal status for you. If it hasn’t matched yet, Accounts will come back to you with the next step.\n\nThe Northwind team",
+      "draft_reply": "Hi Ben,\n\nI’ve noted your payment query for invoice INV 44903. We’ll check the bank transfer against reference NW44903 and confirm whether it’s been received.\n\nThe Northwind team",
       "needs_human_review": false,
-      "reasoning": "This is a billing enquiry about whether a past invoice payment has been received, so BILLING fits best rather than complaint or booking. It is routine account follow up with no signs of dispute or urgency, so P3 and Accounts routing apply."
+      "reasoning": "This is a billing enquiry about whether a past invoice payment has been received, so it fits BILLING rather than complaint. It is a routine account check with no indication of urgency, dispute, or large-value issue, so P3 and Accounts are the correct routing."
     },
     {
       "id": "MSG-016",
       "category": "QUOTE",
-      "priority": "P2",
+      "priority": "P3",
       "route_to": "Sales",
-      "draft_reply": "Hi Olivia, we can quote both the switchboard upgrade and a ducted aircon system at the same visit. The switchboard will need a site assessment, and the ducted install also needs one before we can price it properly. Bondi is within our area, so I’ve sent this to our sales team and they’ll be in touch first thing next business day to line up the visit.",
+      "draft_reply": "Hi Olivia,\nWe can quote both the switchboard upgrade and a ducted aircon install at the same visit. The switchboard upgrade needs a site assessment, and ducted system installation also needs one, so Sales will line that up and confirm the next steps. Bondi is within our service area, so we should be able to help there.\nThe Northwind team",
       "needs_human_review": true,
-      "reasoning": "This is a quote request, not a booking, because the customer is asking for pricing for future work. Human review is needed because the ducted system installation has a from price of $9,500, well above the review threshold, and the message requests multiple quoted services. The address is in Bondi, which is within the service area, so no out of scope flag applies."
+      "reasoning": "This is primarily a quote request because the customer is asking for pricing on future work, not booking a time for service. It also includes two quote items, one of which is a ducted system installation from $9,500 and therefore close enough to the high-value threshold to flag for human review; the combined value is clearly significant. Route to Sales, and no emergency or complaint signals are present."
     },
     {
       "id": "MSG-017",
       "category": "COMPLAINT",
       "priority": "P2",
       "route_to": "Customer Care",
-      "draft_reply": "Hi Robert,\n\nSorry about the mess in the hallway and the way your wife was spoken to. That is not the standard we want from our plumbers, and we’ll have Customer Care look into the conduct and get back to you first thing. The invoice amount can be checked as part of that review if needed.\n\nThe Northwind team",
-      "needs_human_review": true,
-      "reasoning": "This is a complaint about completed work and tradesperson conduct, so it is COMPLAINT rather than BILLING even though the invoice is mentioned. The upset language and reputational risk justify P2, and human review is appropriate because this involves conduct issues and a linked invoice check."
+      "draft_reply": "Hi Robert, that’s not the standard we want from one of our plumbers. We’ll have Customer Care look into the conduct and get back to you within 4 business hours. The invoice amount itself doesn’t sound like the issue here, but we’ll review the service side and the complaint together.\nThe Northwind team",
+      "needs_human_review": false,
+      "reasoning": "This is a complaint about completed work and tradesperson conduct, so COMPLAINT applies rather than BILLING even though the invoice is mentioned. The customer is clearly unhappy and reputational risk is present, which lifts it to P2. No separate billing dispute or high-value threshold is involved, so Customer Care is the correct routing and human review is not required."
     },
     {
       "id": "MSG-018",
       "category": "EMERGENCY",
       "priority": "P1",
       "route_to": "Dispatch",
-      "draft_reply": "Hi, we’ve got your message about water coming out of the hot water system. That’s an urgent plumbing issue and we’re sending it to dispatch now for same day attention if available. If it’s safe to do so, turn off the water supply to the heater and keep clear of the area. The Northwind team",
+      "draft_reply": "We’ve got this as urgent. Water is coming out of the hot water system, so we’re sending it to dispatch now for the next available plumber. Please turn off the water if you can do so safely, and if there’s any electrical risk near the leak, switch power off at the main switch and keep clear.",
       "needs_human_review": true,
-      "reasoning": "The message is in Spanish, so human review is required under the hard rule for non English content. The content describes active water escaping from a hot water system, which is a P1 plumbing emergency, and it is within the Sydney area based on Parramatta."
+      "reasoning": "This describes an active water leak from the hot water system, which is a P1 plumbing emergency. The message is in Spanish, so human review is required under the SOP even though the situation is clear and actionable. Parramatta is within the Sydney metro service area, so no out-of-scope issue."
     },
     {
       "id": "MSG-019",
       "category": "BILLING",
       "priority": "P2",
-      "route_to": "Accounts, Customer Care",
-      "draft_reply": "Hi Catherine, I can see the refund for the cancelled switchboard upgrade is overdue. We’ll get Accounts to check the payment and follow up on the refund status, and Customer Care will keep an eye on the service side of it. The Northwind team",
-      "needs_human_review": true,
-      "reasoning": "This is primarily a billing issue because the customer is chasing a refund on a cancelled job and the refund timeline has slipped. It also needs human review because the message involves a disputed deposit refund over $500 and Northwind has missed a promised refund commitment, which raises service recovery risk."
+      "route_to": "Accounts",
+      "draft_reply": "Hi Catherine, your refund for the cancelled switchboard upgrade is overdue and we should look into it. I’ll get Accounts to check job ref NW-31288 and come back to you first thing tomorrow with an update. The Northwind team",
+      "needs_human_review": false,
+      "reasoning": "This is a request about a refund for a past transaction, so it fits BILLING rather than COMPLAINT because the customer is focused on the missing refund timeline and not criticising the workmanship. It gets P2 because Northwind has missed a promised refund timeline, which the SOP treats as a service recovery issue. Routing goes to Accounts because the issue is about financial records and payments."
     },
     {
       "id": "MSG-020",
       "category": "QUOTE",
       "priority": "P3",
       "route_to": "Sales",
-      "draft_reply": "Hi Nathan,\nFor a split system install in your home office, we’d usually start with a site assessment so we can confirm the wall, pipe run, and any install issues like the exposed brick. We can then give you a proper quote and talk through the next steps. Glebe is within our service area, so if you’d like, send through a couple of photos and we’ll take it from there.\nThe Northwind team",
+      "draft_reply": "Hi Nathan,\nWe can start with a rough estimate for a split system install, but the exposed brick wall means we’d want to confirm the site details before anything is final. For a full install quote, we’ll usually line up a site visit first so we can check the wall, pipe run, and any other access issues.\nThe Northwind team",
       "needs_human_review": false,
-      "reasoning": "The customer is asking about pricing and whether a rough quote is possible, so this is a QUOTE rather than a booking. Split system installation is from $1,600 and the exposed brick makes scope less certain, but the job is not near the high-value review threshold, and Glebe is within the service area."
+      "reasoning": "The customer is asking about cost and whether a rough quote is possible, so this is QUOTE rather than BOOKING. Split-system installation is a from-priced service and the exposed brick wall could affect scope, but the job is not likely to exceed the human review threshold from the information given. Glebe is within the Sydney service area, and this is a standard residential enquiry so Sales is the right team."
     }
   ]
 }

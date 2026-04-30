@@ -1,1 +1,163 @@
-# Agent_0429
+# How to Run
+
+## 1. Create a Python environment
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## 2. Set the model API key
+
+This project calls the model through LiteLLM. The default model is `openai/gpt-5.4-mini`, so set an OpenAI API key before running:
+
+```bash
+export OPENAI_API_KEY="your_api_key_here"
+```
+
+You can also use another LiteLLM-supported model by setting `TRIAGE_MODEL` or passing `--model`.
+
+## 3. Run the agent
+
+```bash
+python main.py
+```
+
+By default this will:
+
+1. Read inbound messages from `05_Inbound_Messages.json`
+2. Write agent decisions to `output/results.json`
+3. Compare the results with `06_Benchmark.json`
+4. Write the evaluation report to `output/evaluation.json`
+
+## 4. Common options
+
+Run with a different model:
+
+```bash
+python main.py --model openai/gpt-4.1-mini
+```
+
+Use custom input/output files:
+
+```bash
+python main.py --input 05_Inbound_Messages.json --output output/results.json
+```
+
+Generate results only and skip evaluation:
+
+```bash
+python main.py --skip-evaluate
+```
+
+Write evaluation output to a different path:
+
+```bash
+python main.py --evaluation-output output/evaluation.json
+```
+
+---
+# Agent Evaluation Report
+
+## 1. Headline Accuracy
+
+### Strict Accuracy
+Strict accuracy: 16/20 (80.0%)
+
+### Per-Field Breakdown
+
+| Field               |        Accuracy        |
+|---------------------|------------------------|
+| category            |      20/20 (100.0%)    |
+| priority            |      20/20 (100.0%)    |
+| route_to            |      19/20 (95.0%)     |
+| needs_human_review  |      16/20 (80.0%)     |
+
+---
+
+## 2. Benchmark Disagreements
+
+### Case X — Message ID: MSG-019
+The SOP states that refunds should be routed to Account, but the Service Catalogue specifies that refunds already processed should be handled by Customer Care. This is a contradiction. I applied a practical rule based on real-world judgement: refunds under $500 are routed to Customer Care with Account cc'd.
+
+### Case Y — Message ID: MSG-004
+
+Due to the conflict between the SOP and the Service Catalogue, who to cc on refunds is ambiguous. 
+However, since I applied a practical rule that I mentioned in Case X, routing to both Customer Care and Accounts is the correct outcome under my agent's logic.
+
+### Case Z — Message ID:MSG-007
+
+The Service Catalogue states that appliance repair is not offered. This is a clear-cut out-of-scope case, not a borderline one. So don't need to flag.
+
+---
+
+## 3. Failure Analysis
+
+### Failure 1 — Message ID: MSG-003
+The model over triggered 'needs_human_review' the main reason is that the escalation rules in the prompt were too broad lead the model is too cautious.
+
+
+### Failure 2 — Message ID: MSG-017
+The model still think human reciew only need to focus on legal or finacial risk rather than client's emotion. I think the reason is the trigger rules for human review were not consistently applied by the model.
+---
+
+## 4. Tone & Voice Assessment
+Most replies are direct and brief, but some replies are a bit wordy and could be more concise. For example, MSG-016, 'we should be able to help there' sounds hesitant just saying 'Bondi is in our service area' would be more direct.
+
+---
+
+## 5. Architecture & Design Notes
+
+1.Agent implementation
+
+This project uses single agent + segmented prompt. The implementation uses LiteLLM as a thin model access layer.
+
+At runtime, every inbound message goes through the same pipeline:
+
+Read from 05_Inbound_Messages.json
+Assemble the system prompt using a single build_system_prompt()
+Format the individual message as the user prompt
+Make one LLM call
+Validate output with a strict JSON schema + Pydantic
+Write to output/results.json
+Optionally compare against the benchmark using evaluate.py
+
+2.How to separation rule-following and judgement
+
+Category, priority, and route_to are driven primarily by deterministic rules from the SOP and Service Catalogue.
+
+needs_human_review, ambiguous case handling, priority escalation, and reply tone rely on model judgement.
+
+Both are separated into clearly defined sections within a single system prompt.
+
+Prompt structure:
+
+ROLE_AND_FORMAT — defines the agent's role and output schema
+SOP_RULES — deterministic routing and classification rules
+SERVICE_CATALOGUE — service scope, pricing, and coverage
+JUDGEMENT_AND_ESCALATION — guidelines for ambiguous cases and human review triggers
+TONE_AND_DRAFT_REPLY — tone guide and reply drafting instructions
+
+The same prompt handles all 20 messages no hardcoding or hacking for any specific MSG-xxx. 
+
+There is no complexity for its own sake. 
+
+The system is a lightweight single-agent triage pipeline that uses sectioned prompts to clearly separate deterministic SOP execution from model judgement, with a strict JSON schema to ensure output consistency.
+
+---
+
+## 6. SOP / Catalogue / Tone Guide Contradictions
+1.The SOP states that refunds should be routed to Account, but the Service Catalogue specifies that refunds already processed should be handled by Customer Care. This is a contradiction
+
+2.Emergency always P1, after-hours HVAC issues are P2, How to handle the issue like "after-hours no heater in winter"
+
+3.The Tone Guide examples make heavy use of em dashes, which feels very AI-generated.
+---
+
+## 7. What I'd Build Next
+1.Prompt optimization: fix the needs_human_review issue where the model both over-flags and under-flags.
+
+2.Fix quality issues in 3 draft replies
+
+3.Improve code robustness

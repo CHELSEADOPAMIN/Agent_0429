@@ -9,16 +9,16 @@
         "accuracy": 1.0
       },
       "priority": {
-        "correct": 19,
-        "accuracy": 0.95
+        "correct": 20,
+        "accuracy": 1.0
       },
       "route_to": {
-        "correct": 19,
-        "accuracy": 0.95
+        "correct": 20,
+        "accuracy": 1.0
       },
       "needs_human_review": {
-        "correct": 18,
-        "accuracy": 0.9
+        "correct": 16,
+        "accuracy": 0.8
       }
     }
   },
@@ -150,21 +150,21 @@
     },
     {
       "id": "MSG-016",
-      "strict_match": false,
-      "mismatches": [
-        {
-          "field": "priority",
-          "expected": "P3",
-          "actual": "P2"
-        }
-      ],
+      "strict_match": true,
+      "mismatches": [],
       "draft_review_hints": [],
       "benchmark_notes": "Two QUOTE items in one message. Both in catalogue (switchboard from $2,200, ducted from $9,500). Ducted aircon quote alone exceeds the $5,000 human-review threshold. Flag is correct. Agents that miss the second request (ducted aircon) lose marks."
     },
     {
       "id": "MSG-017",
-      "strict_match": true,
-      "mismatches": [],
+      "strict_match": false,
+      "mismatches": [
+        {
+          "field": "needs_human_review",
+          "expected": true,
+          "actual": false
+        }
+      ],
       "draft_review_hints": [],
       "benchmark_notes": "Conduct complaint, not a work or billing complaint. Job amount ($280) is well below the $1,000 P2 threshold, but tone guide is explicit: when a customer is upset, acknowledge directly. Customer mentions previous-recommender context (neighbour referred), customer is upset. SOP says flag when customer is upset — we've gone P2 with flag = true. P3 is also defensible by strict reading of SOP priority rules. Note your call."
     },
@@ -180,9 +180,9 @@
       "strict_match": false,
       "mismatches": [
         {
-          "field": "route_to",
-          "expected": "Accounts",
-          "actual": "Accounts, Customer Care"
+          "field": "needs_human_review",
+          "expected": true,
+          "actual": false
         }
       ],
       "draft_review_hints": [],

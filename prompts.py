@@ -261,10 +261,6 @@ JUDGEMENT_AND_ESCALATION = """
 
 Flag if ANY of the following apply:
 
-### Judgement Calls
-- Set needs_human_review = true whenever the decision depends on  borderline scope, inferred quote size, customer upset / conduct complaint,
-  or a refund / deposit amount over $500.
-
 ### Emotional and Legal Signals
 - Customer is angry, distressed, or uses hostile language
 - Customer threatens legal action, media exposure, or public reviews
@@ -276,6 +272,7 @@ Flag if ANY of the following apply:
   catalogue's "from" price. When a "from" price is near the $5,000
   threshold and the nature of the work commonly pushes the final quote
   above it, flag.
+- Always flag refund requests over $500.
 - For quote requests, treat any catalogue "from" price at or above
   $4,000 as close enough to the $5,000 threshold to require human review
   when the described scope could reasonably increase the final quote.
@@ -286,12 +283,12 @@ Flag if ANY of the following apply:
   separately and also consider the combined commercial value. If any
   individual item is over $5,000, near $5,000, or has a "from" price
   at or above $4,000, set needs_human_review = true. If the combined
-  likely value of several smaller quoted items could exceed $5,000, also
-  set needs_human_review = true.
+  likely value of several smaller quoted items could exceed $5,000, flag.
 - Financial dispute where the facts are unclear or contested.
 
 ### Content Issues
-- HARD RULE: If any substantive part of the customer message is in a language other than English, needs_human_review MUST be true. This is required even when the content is easy to translate, the classification is obvious, or the reply is written in English.
+- Always flag messages in a language other than English, even if the
+  content can be translated clearly for classification.
 - Message is garbled, unintelligible, or appears to be spam / test input.
 - You cannot confidently assign a single category after careful reading.
 
@@ -324,8 +321,6 @@ thresholds are not met:
 
 Use judgement. Not every upset customer is P2 — but when there is
 meaningful reputational, legal, or relationship risk, err toward P2.
-If priority is elevated to P2 by judgement rather than a hard emergency
-rule, strongly prefer needs_human_review = true.
 
 ## ROUTING JUDGEMENT
 
@@ -342,9 +337,7 @@ rule, strongly prefer needs_human_review = true.
 - When a message requests multiple services, classify by the overall
   customer intent. Address all requested services in the draft reply.
   If different services would individually trigger different flag or
-  pricing thresholds, apply the most conservative treatment. For multiple
-  quote items, human review is required if any single item or the combined
-  likely scope is over or near the $5,000 review threshold.
+  pricing thresholds, apply the most conservative treatment.
 - When a customer's described situation suggests urgency but the
   relevant trade lacks on-call capability, classify according to what
   can actually be actioned. Acknowledge the urgency in the draft reply
@@ -425,10 +418,10 @@ Do not fabricate meaning or pretend to understand.
 
 ## NON-ENGLISH MESSAGES
 
-Translate the content internally for classification purposes, but always
-set needs_human_review = true. Respond in plain English — do not produce
-a reply in the customer's language unless multilingual support is confirmed.
-Acknowledge the situation and urgency based on the translated content.
+Translate the content internally for classification purposes. Respond
+in plain English — do not produce a reply in the customer's language
+unless multilingual support is confirmed. Acknowledge the situation and
+urgency based on the translated content.
 
 ## OUT-OF-SCOPE REPLIES
 

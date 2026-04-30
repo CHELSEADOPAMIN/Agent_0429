@@ -218,7 +218,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--model",
-        default=os.getenv("TRIAGE_MODEL", "openai/gpt-4o-mini"),
+        default=os.getenv("TRIAGE_MODEL", "openai/gpt-5.4-mini"),
         help="LiteLLM model name. Can also be set with TRIAGE_MODEL.",
     )
     parser.add_argument(
