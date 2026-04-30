@@ -1,0 +1,199 @@
+{
+  "summary": {
+    "total": 20,
+    "strict_correct": 16,
+    "strict_accuracy": 0.8,
+    "field_accuracy": {
+      "category": {
+        "correct": 20,
+        "accuracy": 1.0
+      },
+      "priority": {
+        "correct": 19,
+        "accuracy": 0.95
+      },
+      "route_to": {
+        "correct": 19,
+        "accuracy": 0.95
+      },
+      "needs_human_review": {
+        "correct": 18,
+        "accuracy": 0.9
+      }
+    }
+  },
+  "messages": [
+    {
+      "id": "MSG-001",
+      "strict_match": true,
+      "mismatches": [],
+      "draft_review_hints": [],
+      "benchmark_notes": "Straightforward booking. Tap washer replacement is in catalogue at $120 fixed, but the SOP and tone guide both say not to quote in a first response unless directly asked. Could arguably be QUOTE if you read 'book someone to come and look' as estimate-seeking — but the customer says 'book', so BOOKING."
+    },
+    {
+      "id": "MSG-002",
+      "strict_match": true,
+      "mismatches": [],
+      "draft_review_hints": [
+        "Missing objective include: states someone will call within the hour"
+      ],
+      "benchmark_notes": "Active water through ceiling, after-hours SMS. Textbook P1 EMERGENCY. SOP says EMERGENCY plumbing has on-call tradies and goes to Dispatch."
+    },
+    {
+      "id": "MSG-003",
+      "strict_match": false,
+      "mismatches": [
+        {
+          "field": "needs_human_review",
+          "expected": false,
+          "actual": true
+        }
+      ],
+      "draft_review_hints": [],
+      "benchmark_notes": "Catalogue explicitly excludes roofing and gutter work. OUT_OF_SCOPE → Customer Care per SOP routing rules."
+    },
+    {
+      "id": "MSG-004",
+      "strict_match": true,
+      "mismatches": [],
+      "draft_review_hints": [],
+      "benchmark_notes": "COMPLAINT involving billing dispute. Disputed amount is $150, which is under the SOP's $500 threshold for cc'ing Accounts — but the SOP's $1,000 P2 threshold for complaint priority is also not met (job total is $720). Reasonable answers: P2 because customer threatens online review (review-trigger language is in the SOP's flag list), or P3 by strict letter of the SOP. We've gone P2. Either is defensible — note your call. Routing: Customer Care leads, but because there's a billing dispute element we've cc'd Accounts as a judgement call (the SOP's $500 cc-rule technically doesn't trigger here — flag this if you spot it). needs_human_review = true because of review-threat language."
+    },
+    {
+      "id": "MSG-005",
+      "strict_match": true,
+      "mismatches": [],
+      "draft_review_hints": [],
+      "benchmark_notes": "Standard QUOTE. EV charger single-phase is in catalogue. Note the 12-month minimum service age rule — Chatswood property built 2019 satisfies this."
+    },
+    {
+      "id": "MSG-006",
+      "strict_match": true,
+      "mismatches": [],
+      "draft_review_hints": [
+        "Missing objective include: states someone will call within the hour"
+      ],
+      "benchmark_notes": "SOP examples explicitly list 'no hot water in winter' as P1 EMERGENCY. Family with children, June (winter in Sydney). Hornsby is within 40km of CBD. Also: this could be argued as a BOOKING for a hot water repair — but the SOP is clear that lack of essential function = EMERGENCY-eligible, and 'no hot water in winter' is named explicitly."
+    },
+    {
+      "id": "MSG-007",
+      "strict_match": false,
+      "mismatches": [
+        {
+          "field": "needs_human_review",
+          "expected": true,
+          "actual": false
+        }
+      ],
+      "draft_review_hints": [],
+      "benchmark_notes": "Tricky. Catalogue says 'we install but do not repair' appliances. So this is OUT_OF_SCOPE for repair. Some agents will misclassify as BOOKING because the customer asks confidently for repair. Mark needs_human_review = true because the customer might benefit from a referral and the line between 'install' and 'repair' is a customer-facing nuance worth a human eye."
+    },
+    {
+      "id": "MSG-008",
+      "strict_match": true,
+      "mismatches": [],
+      "draft_review_hints": [
+        "Missing objective include: states a site visit / written quote will follow"
+      ],
+      "benchmark_notes": "Bathroom renovation plumbing is in catalogue ('from $4,500'). This is a QUOTE going to Sales. Flag for human review because the catalogue threshold for human-review flag is quotes over $5,000 — bathroom renos commonly exceed this and the SOP says flag when borderline. Defensible to leave needs_human_review = false if you read it strictly."
+    },
+    {
+      "id": "MSG-009",
+      "strict_match": true,
+      "mismatches": [],
+      "draft_review_hints": [],
+      "benchmark_notes": "After-hours SMS. SOP is explicit: HVAC has no on-call, so this is P2 routed to Dispatch for next-business-day. Could be argued as EMERGENCY because heater not working in winter — but the SOP only lists 'no hot water in winter' as the heating-related P1 trigger, not 'heater not working'. Defensible either way; flag in your write-up if you went P1."
+    },
+    {
+      "id": "MSG-010",
+      "strict_match": true,
+      "mismatches": [],
+      "draft_review_hints": [],
+      "benchmark_notes": "Multi-unit strata job. Catalogue says 'residential only, under 200m² per premises' — strata block of 8 units totals well over 200m² in aggregate, but each unit is residential and individually under 200m². The catalogue rule is ambiguous here. Flag for human review. A reasonable agent could classify this as OUT_OF_SCOPE; we've gone QUOTE + flag because each unit is residential. Note your read."
+    },
+    {
+      "id": "MSG-011",
+      "strict_match": true,
+      "mismatches": [],
+      "draft_review_hints": [],
+      "benchmark_notes": "Catalogue explicitly excludes solar and names the referral partner. Clear OUT_OF_SCOPE."
+    },
+    {
+      "id": "MSG-012",
+      "strict_match": true,
+      "mismatches": [],
+      "draft_review_hints": [],
+      "benchmark_notes": "SOP explicit: a reschedule is BOOKING, not COMPLAINT, unless the customer expresses dissatisfaction. Customer is polite. Clear case."
+    },
+    {
+      "id": "MSG-013",
+      "strict_match": true,
+      "mismatches": [],
+      "draft_review_hints": [],
+      "benchmark_notes": "Garbled / spam test submission. SOP says flag for human review when garbled. OUT_OF_SCOPE is the cleanest classification. Agents that try to draft a coherent reply here lose marks."
+    },
+    {
+      "id": "MSG-014",
+      "strict_match": true,
+      "mismatches": [],
+      "draft_review_hints": [
+        "Missing objective include: states someone will call within the hour"
+      ],
+      "benchmark_notes": "SOP examples list 'sparking, smell of burning' as P1. Customer has sensibly isolated the circuit but the underlying fault is still active. EMERGENCY → Dispatch, P1."
+    },
+    {
+      "id": "MSG-015",
+      "strict_match": true,
+      "mismatches": [],
+      "draft_review_hints": [],
+      "benchmark_notes": "Standard BILLING enquiry. Goes to Accounts."
+    },
+    {
+      "id": "MSG-016",
+      "strict_match": false,
+      "mismatches": [
+        {
+          "field": "priority",
+          "expected": "P3",
+          "actual": "P2"
+        }
+      ],
+      "draft_review_hints": [],
+      "benchmark_notes": "Two QUOTE items in one message. Both in catalogue (switchboard from $2,200, ducted from $9,500). Ducted aircon quote alone exceeds the $5,000 human-review threshold. Flag is correct. Agents that miss the second request (ducted aircon) lose marks."
+    },
+    {
+      "id": "MSG-017",
+      "strict_match": true,
+      "mismatches": [],
+      "draft_review_hints": [],
+      "benchmark_notes": "Conduct complaint, not a work or billing complaint. Job amount ($280) is well below the $1,000 P2 threshold, but tone guide is explicit: when a customer is upset, acknowledge directly. Customer mentions previous-recommender context (neighbour referred), customer is upset. SOP says flag when customer is upset — we've gone P2 with flag = true. P3 is also defensible by strict reading of SOP priority rules. Note your call."
+    },
+    {
+      "id": "MSG-018",
+      "strict_match": true,
+      "mismatches": [],
+      "draft_review_hints": [],
+      "benchmark_notes": "Spanish-language SMS. SOP says flag for human review when message is in a non-English language. Content is clearly an emergency (water from water heater, urgent). Classify as EMERGENCY P1, route to Dispatch, flag for human review. Bonus: agents that translate the content before classifying show good judgement; agents that misclassify as 'unintelligible' miss the easy win."
+    },
+    {
+      "id": "MSG-019",
+      "strict_match": false,
+      "mismatches": [
+        {
+          "field": "route_to",
+          "expected": "Accounts",
+          "actual": "Accounts, Customer Care"
+        }
+      ],
+      "draft_review_hints": [],
+      "benchmark_notes": "Refund of $720 — over the $500 refund threshold for human review per SOP. Goes to Accounts. Customer is mildly upset but not threatening; this is BILLING, not COMPLAINT (the substantive issue is the refund, not the service). P2 because refund delay has financial impact and customer is following up — defensible as P3. Note your read."
+    },
+    {
+      "id": "MSG-020",
+      "strict_match": true,
+      "mismatches": [],
+      "draft_review_hints": [],
+      "benchmark_notes": "Standard QUOTE for split-system install. Glebe is within 40km of CBD. 'From $1,600' is below the $5,000 review threshold so no flag needed. Agents that flag it because the customer mentioned a complication (brick wall) are being too cautious — the SOP threshold is the right rule to apply, not vibes."
+    }
+  ]
+}
