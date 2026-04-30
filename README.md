@@ -88,22 +88,23 @@ However, since I applied a practical rule that I mentioned in Case X, routing to
 
 ### Case Z — Message ID:MSG-007
 
-The Service Catalogue states that appliance repair is not offered. This is a clear-cut out-of-scope case, not a borderline one. So don't need to flag.
+The Service Catalogue states that appliance repair is not offered. This is a clear-cut out-of-scope case, not a borderline one. So it doesn't need to be flagged.
 
 ---
 
 ## 3. Failure Analysis
-
 ### Failure 1 — Message ID: MSG-003
-The model over triggered 'needs_human_review' the main reason is that the escalation rules in the prompt were too broad lead the model is too cautious.
 
+The model over-triggered needs_human_review. The main reason is that the escalation rules in the prompt were too broad, leading the model to be too cautious.
 
 ### Failure 2 — Message ID: MSG-017
-The model still think human reciew only need to focus on legal or finacial risk rather than client's emotion. I think the reason is the trigger rules for human review were not consistently applied by the model.
+
+The model interpreted human review as only necessary for legal or financial risk, rather than considering client emotion. The trigger rules for human review were not consistently applied by the model.
+
 ---
 
 ## 4. Tone & Voice Assessment
-Most replies are direct and brief, but some replies are a bit wordy and could be more concise. For example, MSG-016, 'we should be able to help there' sounds hesitant just saying 'Bondi is in our service area' would be more direct.
+Most replies are direct and brief, but some replies are a bit wordy and could be more concise. For example, MSG-016, 'we should be able to help there' sounds hesitant, 'Bondi is in our service area' would be more direct.
 
 ---
 
@@ -123,7 +124,7 @@ Validate output with a strict JSON schema + Pydantic
 Write to output/results.json
 Optionally compare against the benchmark using evaluate.py
 
-2.How to separation rule-following and judgement
+2.How rule-following and judgement are separated
 
 Category, priority, and route_to are driven primarily by deterministic rules from the SOP and Service Catalogue.
 
@@ -148,9 +149,9 @@ The system is a lightweight single-agent triage pipeline that uses sectioned pro
 ---
 
 ## 6. SOP / Catalogue / Tone Guide Contradictions
-1.The SOP states that refunds should be routed to Account, but the Service Catalogue specifies that refunds already processed should be handled by Customer Care. This is a contradiction
+1.The SOP states that refunds should be routed to Account, but the Service Catalogue specifies that refunds already processed should be handled by Customer Care. This is a contradiction.
 
-2.Emergency always P1, after-hours HVAC issues are P2, How to handle the issue like "after-hours no heater in winter"
+2.Emergency always P1, after-hours HVAC issues are P2, How should the agent handle the cases like "after-hours no heater in winter"
 
 3.The Tone Guide examples make heavy use of em dashes, which feels very AI-generated.
 ---
